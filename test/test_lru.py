@@ -37,3 +37,16 @@ class LRUTest:
 
         for id_ in (25, 24, 23, 14, 12, 19, 18, 17, 16, 15):
             assert id_ in l
+
+    def test_access_updates_eviction_order(self):
+        l = LRUCache(2, threshold=0)
+
+        l["a"] = item(1)
+        l["b"] = item(2)
+
+        l["a"]
+        l["c"] = item(3)
+
+        assert "a" in l
+        assert "b" not in l
+        assert "c" in l
