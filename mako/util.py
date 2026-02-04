@@ -187,6 +187,7 @@ class LRUCache(dict):
 
     def __getitem__(self, key):
         item = dict.__getitem__(self, key)
+        item.timestamp = timeit.default_timer()
         return item.value
 
     def values(self):

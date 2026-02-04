@@ -16,7 +16,7 @@ class LRUTest:
         for id_ in range(1, 20):
             l[id_] = item(id_)
 
-        # first couple of items should be gone
+        # first a couple of items should be gone
         assert 1 not in l
         assert 2 not in l
 
